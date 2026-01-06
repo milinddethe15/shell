@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
 )
 
@@ -28,10 +29,15 @@ func main() {
 					"exit": true,
 					"type": true,
 				}
-				if builtins[command[len("type "):]] {
-					fmt.Println(command[len("type "):] + " is a shell builtin")
+				typeCommand := command[len("type "):]
+				if builtins[typeCommand] {
+					fmt.Println(typeCommand + " is a shell builtin")
+				} else if execPath, err := exec.LookPath(typeCommand); err == nil {
+					fmt.Println(typeCommand + " is " + execPath)
+				} else if execPath, err := exec.LookPath(typeCommand); err == nil {
+					fmt.Println(typeCommand + " is " + execPath)
 				} else {
-					fmt.Println(command[len("type "):] + ": not found")
+					fmt.Println(typeCommand + ": not found")
 				}
 			}
 		} else {
